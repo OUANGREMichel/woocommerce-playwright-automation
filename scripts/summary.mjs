@@ -5,16 +5,16 @@ import { risks } from './risks.mjs';
 
 const report = JSON.parse(readFileSync(process.argv[2] ?? 'reports/results.json', 'utf8'));
 
-const runs = [];
+const all = [];
 const collect = (suite) => {
   for (const spec of suite.specs ?? []) {
     for (const test of spec.tests) {
-      if (test.projectName === 'setup') continue;
-      runs.push({
+      all.push({
         id: `${spec.file} › ${spec.title}`,
         title: spec.title,
         tags: spec.tags,
         project: test.projectName,
+        setup: test.projectName === 'setup',
         knownDefect: test.expectedStatus === 'failed',
         status: test.status, // expected | unexpected | flaky | skipped
         duration: test.results.reduce((total, result) => total + result.duration, 0),
@@ -24,6 +24,8 @@ const collect = (suite) => {
   suite.suites?.forEach(collect);
 };
 report.suites.forEach(collect);
+// The sign-in setup is not a test, but its failure prevents tests from running.
+const runs = all.filter((run) => !run.setup);
 
 const table = (headers, rows) =>
   [headers, headers.map(() => '---'), ...rows].map((row) => `| ${row.join(' | ')} |`).join('\n');
@@ -38,16 +40,16 @@ const counts = (list) => [
   count(list, 'skipped'),
 ];
 
-const executed = runs.length - count(runs, 'skipped');
-const passRate = executed ? ((count(runs, 'expected') / executed) * 100).toFixed(1) : '0.0';
-const columns = ['Executions', 'Passed', 'Failed', 'Flaky', 'Skipped'];
+// Tests that did not run count against the rate: no test is skipped on purpose.
+const passRate = runs.length ? ((count(runs, 'expected') / runs.length) * 100).toFixed(1) : '0.0';
+const columns = ['Executions', 'Passed', 'Failed', 'Flaky', 'Not run'];
 const projects = [...new Set(runs.map((run) => run.project))];
 const slowest = runs.toSorted((a, b) => b.duration - a.duration).slice(0, 5);
 const knownDefects = new Set(runs.filter((run) => run.knownDefect).map((run) => run.id));
-const broken = runs.filter((run) => ['unexpected', 'flaky'].includes(run.status));
+const broken = all.filter((run) => ['unexpected', 'flaky'].includes(run.status));
 
 const markdown = [
-  `**Pass rate: ${passRate} %** (first attempt) over ${executed} executions, ` +
+  `**Pass rate: ${passRate} %** (first attempt) over ${runs.length} executions, ` +
     `${new Set(runs.map((run) => run.id)).size} distinct tests, wall time ${seconds(report.stats.duration)}, ` +
     `started ${report.stats.startTime}.`,
   table(columns, [counts(runs)]),

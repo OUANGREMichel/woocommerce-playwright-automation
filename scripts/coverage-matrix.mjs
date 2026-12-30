@@ -2,6 +2,7 @@
 // With --check, fails when the document is out of date or when a risk or a test is orphaned.
 import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { format, resolveConfig } from 'prettier';
 import { risks } from './risks.mjs';
 
 const document = 'docs/risk-coverage-matrix.md';
@@ -67,7 +68,10 @@ const generated = [
 ].join('\n');
 
 const current = readFileSync(document, 'utf8');
-const updated = current.slice(0, current.indexOf(marker)) + generated;
+const updated = await format(current.slice(0, current.indexOf(marker)) + generated, {
+  ...(await resolveConfig(document)),
+  filepath: document,
+});
 if (process.argv.includes('--check')) {
   if (updated !== current) {
     console.error(`${document} is out of date: run "npm run docs:coverage".`);
