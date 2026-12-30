@@ -44,6 +44,12 @@ Runs without retry. Counts include the sign-in step.
 
 After the campaign, the database held no order, coupon or account created by the tests.
 
+## Linux check
+
+The same tests were run from a fresh clone at commit `3989335` in the Playwright Linux image, with the CI settings and no
+flaky test: critical API (24), integration (23), Chromium (50), Firefox and WebKit (16), mobile and accessibility (18). The
+static checks and the merge of the reports passed there too. The image has Node.js 26, whereas CI uses Node.js 22.
+
 ## Failures met on the way
 
 Earlier campaigns failed. None of these failures was solved with a retry or a longer timeout.

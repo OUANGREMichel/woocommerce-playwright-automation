@@ -30,4 +30,4 @@ environment would only need other values in `.env`.
 ## Status
 
 The workflows have not run on GitHub yet, since the repository has not been published. Their main commands were run
-locally, but the runner, caches and artifact exchange are still to be confirmed on the first push.
+locally, on Windows and in a Linux container, but the runner, caches and artifact exchange are still to be confirmed on the first push.
