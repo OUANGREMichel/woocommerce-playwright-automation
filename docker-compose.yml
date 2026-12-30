@@ -13,13 +13,13 @@ services:
       MARIADB_DATABASE: ${DB_NAME}
       MARIADB_USER: ${DB_USER}
       MARIADB_PASSWORD: ${DB_PASSWORD}
-      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+      MARIADB_RANDOM_ROOT_PASSWORD: 'yes'
     ports:
-      - "127.0.0.1:${DB_PORT:-3307}:3306"
+      - '127.0.0.1:${DB_PORT:-3307}:3306'
     volumes:
       - db-data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
       interval: 3s
       timeout: 5s
       retries: 40
@@ -29,7 +29,7 @@ services:
     environment:
       MP_MAX_MESSAGES: 5000
     ports:
-      - "127.0.0.1:${MAILPIT_PORT:-8026}:8025"
+      - '127.0.0.1:${MAILPIT_PORT:-8026}:8025'
 
   store:
     build:
@@ -57,12 +57,16 @@ services:
       MANAGER_PASSWORD: ${MANAGER_PASSWORD}
       MANAGER_APP_PASSWORD: ${MANAGER_APP_PASSWORD}
     ports:
-      - "127.0.0.1:${STORE_PORT:-8090}:80"
+      - '127.0.0.1:${STORE_PORT:-8090}:80'
     volumes:
       - store-files:/var/www/html
     healthcheck:
       # The marker is written only once provisioning has fully succeeded.
-      test: ["CMD-SHELL", "test -f /tmp/store-ready && curl -fsS -o /dev/null http://localhost/wp-json/wc/store/v1/products?per_page=1"]
+      test:
+        [
+          'CMD-SHELL',
+          'test -f /tmp/store-ready && curl -fsS -o /dev/null http://localhost/wp-json/wc/store/v1/products?per_page=1',
+        ]
       interval: 30s
       timeout: 10s
       retries: 3

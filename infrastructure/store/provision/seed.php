@@ -15,6 +15,8 @@ if ( get_option( 'qa_seed_version' ) === SEED_VERSION ) {
 
 // ---------------------------------------------------------------- settings.
 $options = array(
+	// Otherwise Storefront replaces the widgets with its starter content on the first admin visit.
+	'storefront_cleared_widgets'                     => true,
 	'blog_public'                                    => '0',
 	'timezone_string'                                => 'UTC',
 	'woocommerce_coming_soon'                        => 'no',
