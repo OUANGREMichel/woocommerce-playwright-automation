@@ -68,6 +68,14 @@ foreach ( $options as $name => $value ) {
 	update_option( $name, $value );
 }
 
+// WooCommerce finishes a new installation, order tables included, on the first back-office visit.
+// Done here, or the state of the store would depend on which test runs first.
+WC_Install::newly_installed();
+global $wpdb;
+if ( ! $wpdb->get_var( "SHOW TABLES LIKE '{$wpdb->prefix}wc_orders'" ) ) {
+	WP_CLI::error( 'The order tables were not created.' );
+}
+
 WC_Install::create_pages();
 WC()->payment_gateways()->init();
 

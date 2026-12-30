@@ -26,7 +26,10 @@ docker([
   '--env',
   'VISUAL=1',
   ...(process.env.CI
-    ? ['--env', 'CI=1', '--env', 'BLOB_REPORT', '--env', 'PLAYWRIGHT_BLOB_OUTPUT_NAME']
+    ? ['CI', 'BLOB_REPORT', 'PLAYWRIGHT_BLOB_OUTPUT_NAME'].flatMap((name) => [
+        '--env',
+        `${name}=${process.env[name] ?? ''}`,
+      ])
     : []),
   `mcr.microsoft.com/playwright:v${version}-noble`,
   'npx',
