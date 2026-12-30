@@ -17,7 +17,10 @@ export class ProductEditor {
   }
 
   async setName(name: string): Promise<void> {
-    await this.page.getByRole('textbox', { name: 'Product name' }).fill(name);
+    await new AdminPublishBox(this.page).fillNewTitle(
+      this.page.getByRole('textbox', { name: 'Product name' }),
+      name,
+    );
   }
 
   async setRegularPrice(price: string): Promise<void> {
