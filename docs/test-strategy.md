@@ -26,14 +26,14 @@ generated from those tags, and the pull request pipeline fails if it is out of d
 
 ## Test levels
 
-| Level               | Question it answers                                                 | Why this level                                                                                          |
-| ------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| API                 | Are the business rules right?                                       | Pricing, promotions and stock have many combinations: about 0.5 s each here, 10 times more in a browser |
-| Integration         | Do shop, back office, e-mail and database agree? Under concurrency? | Failures live between components                                                                        |
-| E2E (UI)            | Can a shopper complete the journey?                                 | Only what depends on the interface; preconditions are created by API                                    |
-| Resilience (mocked) | Does the front end cope with a failing backend?                     | Failures that cannot be triggered on demand. Real payment refusals are tested without mocks             |
-| Accessibility       | Is there a new barrier on the purchase path?                        | axe rules plus targeted keyboard and focus checks                                                       |
-| Visual              | Did a key page change unexpectedly?                                 | Pages made of reference data only                                                                       |
+| Level               | Question it answers                                                 | Why this level                                                                                        |
+| ------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| API                 | Are the business rules right?                                       | Pricing, promotions and stock have many combinations: a median of 1.4 s each here, 4.9 s in a browser |
+| Integration         | Do shop, back office, e-mail and database agree? Under concurrency? | Failures live between components                                                                      |
+| E2E (UI)            | Can a shopper complete the journey?                                 | Only what depends on the interface; preconditions are created by API                                  |
+| Resilience (mocked) | Does the front end cope with a failing backend?                     | Failures that cannot be triggered on demand. Real payment refusals are tested without mocks           |
+| Accessibility       | Is there a new barrier on the purchase path?                        | axe rules plus targeted keyboard and focus checks                                                     |
+| Visual              | Did a key page change unexpectedly?                                 | Pages made of reference data only                                                                     |
 
 ## Design techniques
 

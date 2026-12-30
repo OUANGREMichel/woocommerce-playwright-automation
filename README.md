@@ -15,7 +15,22 @@ Docker, is seeded from scratch, and one command starts it.
 | 4 defects found in the application, analysed and reproducible        | [defects.md](docs/defects.md)                                              |
 | Typed clients whose responses are validated by Zod contracts         | [src/api](src/api)                                                         |
 
-<!-- results -->
+## Results
+
+| Tests                                        | Distinct | Last full campaign                                                  |
+| -------------------------------------------- | -------- | ------------------------------------------------------------------- |
+| API                                          | 92       | 92 / 92                                                             |
+| Integration (browser, API, database, e-mail) | 23       | 23 / 23                                                             |
+| UI and resilience                            | 50       | 50 / 50 on Chromium, 24 / 24 on Firefox, WebKit and emulated phones |
+| Accessibility                                | 10       | 10 / 10                                                             |
+| Visual                                       | 7        | 7 / 7                                                               |
+| **Total**                                    | **182**  | **206 / 206 executions, first attempt, no retry**                   |
+
+Three of these tests cover known defects and are expected to fail. Critical tests also passed 3 times in a row without retry.
+Run locally on 2026-12-30 on a store built from scratch: see the [execution report](docs/test-execution-report.md), including
+the failures met on the way.
+
+![Playwright HTML report of the campaign](docs/images/playwright-report.png)
 
 ## Business context
 
@@ -92,7 +107,7 @@ Details: [architecture](docs/architecture.md), [test data](docs/test-data-manage
 | ----------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | [WooCommerce](docs/adr/0001-woocommerce-as-system-under-test.md)                    | Real pricing, stock and refund rules in 0.5 GB of memory |
 | [Offline payment gateway](docs/adr/0002-offline-sandbox-gateway.md)                 | Real backend path, no secret, parallel-safe outcomes     |
-| [Rules tested through the API](docs/adr/0003-rules-tested-through-the-api.md)       | Combinations at a tenth of the cost of the browser       |
+| [Rules tested through the API](docs/adr/0003-rules-tested-through-the-api.md)       | Combinations 3.5 times faster than in a browser          |
 | [Defects as expected failures](docs/adr/0004-known-defects-as-expected-failures.md) | Neither a red pipeline nor a hidden defect               |
 | [Visual tests in a container](docs/adr/0005-visual-tests-in-a-container.md)         | Same pixels everywhere, near-zero tolerance              |
 
@@ -104,7 +119,7 @@ merged, and a flaky test fails the gate. See [ci-cd.md](docs/ci-cd.md).
 
 ## Known limitations
 
-- The workflows are linted and their commands run locally, but they have not run on GitHub yet.
+- The workflows are linted and their main commands were run locally, but they have not run on GitHub yet.
 - Payments are simulated by a local gateway. No real provider, 3-D Secure or webhook is involved.
 - Mobile projects are emulations, not physical devices.
 - Automated accessibility checks find part of the problems and are not a WCAG conformance statement.
