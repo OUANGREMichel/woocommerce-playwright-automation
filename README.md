@@ -3,7 +3,7 @@
 Risk-based API, integration and UI tests for a real WooCommerce shop, with Playwright and TypeScript. The shop runs in
 Docker, is seeded from scratch, and one command starts it.
 
-![Playwright](https://img.shields.io/badge/Playwright-1.66-2EAD33) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6) ![WooCommerce](https://img.shields.io/badge/WooCommerce-11.4-7F54B3) ![License](https://img.shields.io/badge/license-MIT-blue)
+[![Main](https://github.com/OUANGREMichel/woocommerce-playwright-automation/actions/workflows/main.yml/badge.svg)](https://github.com/OUANGREMichel/woocommerce-playwright-automation/actions/workflows/main.yml) ![Playwright](https://img.shields.io/badge/Playwright-1.66-2EAD33) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6) ![WooCommerce](https://img.shields.io/badge/WooCommerce-11.4-7F54B3) ![License](https://img.shields.io/badge/license-MIT-blue)
 
 **What to look at first**
 
@@ -119,7 +119,7 @@ merged, and a flaky test fails the gate. See [ci-cd.md](docs/ci-cd.md).
 
 ## Known limitations
 
-- The workflows are linted and their main commands were run locally, but they have not run on GitHub yet.
+- The `Main` workflow [runs on GitHub](https://github.com/OUANGREMichel/woocommerce-playwright-automation/actions/runs/52671103656). The pull request, nightly and manual workflows have not been observed yet.
 - Payments are simulated by a local gateway. No real provider, 3-D Secure or webhook is involved.
 - Mobile projects are emulations, not physical devices.
 - Automated accessibility checks find part of the problems and are not a WCAG conformance statement.

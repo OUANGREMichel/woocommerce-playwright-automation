@@ -64,5 +64,6 @@ Earlier campaigns failed. None of these failures was solved with a retry or a lo
 
 ## Not verified
 
-- The GitHub workflows have never run on GitHub.
+- On GitHub, only the `Main` workflow has been observed ([first run](https://github.com/OUANGREMichel/woocommerce-playwright-automation/actions/runs/52671103656), passed). It covers the API, integration,
+  Chromium, Firefox and WebKit projects. Visual, accessibility and mobile tests have only run locally.
 - No physical phone and no branded browser (Chrome, Edge, Safari) was used.

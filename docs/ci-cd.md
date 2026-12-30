@@ -29,5 +29,6 @@ environment would only need other values in `.env`.
 
 ## Status
 
-The workflows have not run on GitHub yet, since the repository has not been published. Their main commands were run
-locally, on Windows and in a Linux container, but the runner, caches and artifact exchange are still to be confirmed on the first push.
+The [first run of `main.yml`](https://github.com/OUANGREMichel/woocommerce-playwright-automation/actions/runs/52671103656) passed on 2026-12-30: four test jobs of 2 to 3 minutes
+each, then the merged report and the quality gate. The other three workflows share the same jobs but have not been observed on
+GitHub yet.
