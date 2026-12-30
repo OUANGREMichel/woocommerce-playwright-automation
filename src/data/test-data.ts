@@ -96,8 +96,11 @@ export class TestData {
   /** Orders are found through the product, so those created by a failed checkout are removed too. */
   deleteProductAfterTest(id: number): void {
     this.afterTest(async () => {
-      const { items } = await this.api.orders.list({ product: id, status: 'any', per_page: 100 });
-      for (const order of items) await this.api.orders.delete(order.id);
+      // "any" leaves out the drafts of the shoppers whose checkout was refused.
+      for (const status of ['any', 'checkout-draft']) {
+        const { items } = await this.api.orders.list({ product: id, status, per_page: 100 });
+        for (const order of items) await this.api.orders.delete(order.id);
+      }
       await this.api.products.delete(id);
     });
   }
