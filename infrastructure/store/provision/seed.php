@@ -161,6 +161,8 @@ if ( ! $manager ) {
 	);
 }
 $set_app_password( $manager, getenv( 'MANAGER_APP_PASSWORD' ) );
+// The "Don't show again" choice of the full-screen celebration of the 1st, 100th and 1000th orders.
+update_user_meta( $manager, '_wc_egg_opted_out', '1' );
 
 // ----------------------------------------------------------------- catalog.
 $category = static function ( string $name ): int {
