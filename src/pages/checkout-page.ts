@@ -75,15 +75,19 @@ export class CheckoutPage {
 
   /** Places the order and returns the HTTP status of the answer, success or refusal. */
   async placeOrderForStatus(): Promise<number> {
-    const answer = this.page.waitForResponse((response) => {
-      const { pathname, searchParams } = new URL(response.url());
-      return (
-        response.request().method() === 'POST' &&
-        pathname.endsWith('/store/v1/checkout') &&
-        // The page also refreshes its totals through the same address.
-        !searchParams.has('__experimental_calc_totals')
-      );
-    });
+    const answer = this.page.waitForResponse(
+      (response) => {
+        const { pathname, searchParams } = new URL(response.url());
+        return (
+          response.request().method() === 'POST' &&
+          pathname.endsWith('/store/v1/checkout') &&
+          // The page also refreshes its totals through the same address.
+          !searchParams.has('__experimental_calc_totals')
+        );
+      },
+      // Payment, stock and e-mails: the same limit as the order confirmation (navigationTimeout).
+      { timeout: 20_000 },
+    );
     await this.placeOrder();
     return (await answer).status();
   }
