@@ -28,26 +28,23 @@ test.describe('Stock under concurrency', { tag: ['@integration', '@critical', '@
           const checkout = new CheckoutPage(page);
           await checkout.open();
           await checkout.payByCard(cards.approved);
-          return { context, page, checkout };
+          return { context, checkout };
         }),
       ));
 
     const outcomes = await test.step('both place their order', () =>
-      Promise.all(
-        shoppers.map(async ({ page, checkout }) => {
-          const answer = page.waitForResponse(
-            (response) =>
-              response.request().method() === 'POST' &&
-              response.url().includes('/store/v1/checkout'),
-          );
-          await checkout.placeOrder();
-          return (await answer).status();
-        }),
-      ));
+      Promise.all(shoppers.map(({ checkout }) => checkout.placeOrderForStatus())));
 
-    expect(outcomes.toSorted()).toEqual([200, 403]);
-    const loser = required(shoppers[outcomes.indexOf(403)], 'refused shopper');
-    await expect(loser.checkout.notice).toContainText(/not enough units|out of stock/i);
+    // WooCommerce refuses with 403 when both reserve the unit at once, and with 409 when the other
+    // order was completed just before.
+    const refusals = outcomes.filter((status) => status !== 200);
+    expect(refusals, `answers: ${outcomes.join(', ')}`).toHaveLength(1);
+    expect([403, 409]).toContain(refusals[0]);
+    const loser = required(
+      shoppers[outcomes.findIndex((status) => status !== 200)],
+      'refused shopper',
+    );
+    await expect(loser.checkout.notice).toContainText(/not enough|out of stock/i);
     expect((await adminApi.products.get(product.id)).stock_quantity).toBe(0);
     const { items } = await adminApi.orders.list({ product: product.id, status: 'processing' });
     expect(items).toHaveLength(1);

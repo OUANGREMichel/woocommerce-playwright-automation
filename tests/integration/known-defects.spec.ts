@@ -10,7 +10,7 @@ test.describe('Known defects', { tag: '@integration' }, () => {
   test(
     'DEF-001 a quantity lowered by the shop must be confirmed by the shopper',
     { tag: ['@R01', '@R02'], annotation: { type: 'defect', description: 'DEF-001' } },
-    async ({ adminApi, checkoutPage, customer, data, page, session }) => {
+    async ({ adminApi, checkoutPage, customer, data, session }) => {
       const product = await data.product({ regular_price: '20.00', stock_quantity: 5 });
       await session.addItem(product.id, 3);
       await checkoutPage.open();
@@ -18,13 +18,7 @@ test.describe('Known defects', { tag: '@integration' }, () => {
       await checkoutPage.totals.expectTotals({ total: 6600 });
       await adminApi.products.update(product.id, { stock_quantity: 2 });
 
-      const answer = page.waitForResponse(
-        (response) =>
-          response.request().method() === 'POST' && response.url().includes('/store/v1/checkout'),
-      );
-      await checkoutPage.placeOrder();
-
-      const status = (await answer).status();
+      const status = await checkoutPage.placeOrderForStatus();
       test.fail(true, 'DEF-001');
       expect(status, `checkout of ${customer.email}`).toBe(409);
     },
