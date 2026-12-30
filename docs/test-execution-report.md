@@ -6,7 +6,7 @@ Results of one real campaign, on a store built from scratch by the same clone. F
 |                   |                                                                        |
 | ----------------- | ---------------------------------------------------------------------- |
 | Date              | 2026-12-30                                                             |
-| Commit            | `981fbbf`                                                              |
+| Commit            | `5b6d36f`                                                              |
 | System under test | WooCommerce 11.4.2, WordPress 7.2.0, Storefront 4.6.2, MariaDB 11.8.10 |
 | Machine           | Windows 11, 4 cores, 8 GB of RAM, shop in Docker under WSL 2           |
 | Workers           | 4 for the API and visual parts, 2 for the others                       |
@@ -37,16 +37,16 @@ Runs without retry. Counts include the sign-in step.
 
 | Run                                       | Commit    | Workers | Passed    |
 | ----------------------------------------- | --------- | ------- | --------- |
-| Critical tests, 3 times                   | `981fbbf` | 2       | 142 / 142 |
-| Critical tests, 3 times                   | `774c3d4` | 2       | 142 / 142 |
-| Back office and purchase journey, 5 times | `774c3d4` | 2       | 31 / 31   |
-| Critical browser tests                    | `774c3d4` | 1       | 24 / 24   |
+| Critical tests, 3 times                   | `5b6d36f` | 2       | 142 / 142 |
+| Critical tests, 3 times                   | `93a1574` | 2       | 142 / 142 |
+| Back office and purchase journey, 5 times | `93a1574` | 2       | 31 / 31   |
+| Critical browser tests                    | `93a1574` | 1       | 24 / 24   |
 
 After the campaign, the database held no order, coupon or account created by the tests.
 
 ## Linux check
 
-The same tests were run from a fresh clone at commit `3989335` in the Playwright Linux image, with the CI settings and no
+The same tests were run from a fresh clone at commit `37667c4` in the Playwright Linux image, with the CI settings and no
 flaky test: critical API (24), integration (23), Chromium (50), Firefox and WebKit (16), mobile and accessibility (18). The
 static checks and the merge of the reports passed there too. The image has Node.js 26, whereas CI uses Node.js 22.
 
