@@ -19,10 +19,14 @@ export class OrderEditor {
   async setStatus(status: 'Completed' | 'Cancelled' | 'Processing'): Promise<void> {
     // The visible control is a select2 widget; the native select behind it has no accessible label.
     await this.page.locator('#order_status').selectOption(status);
+    // The page reloads and shows its message before its scripts run: a click on "Refund" would do
+    // nothing until then.
+    const reloaded = this.page.waitForEvent('load');
     await this.page
       .getByRole('region', { name: 'Order actions' })
       .getByRole('button', { name: 'Update', exact: true })
       .click();
+    await reloaded;
     await expect(this.page.getByText('Order updated.')).toBeVisible();
   }
 
