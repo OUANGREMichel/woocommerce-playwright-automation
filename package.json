@@ -1,0 +1,76 @@
+{
+  "name": "woocommerce-playwright-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Risk-based API, integration and UI test automation for a WooCommerce store, with Playwright and TypeScript",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@faker-js/faker": "^10.6.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "allure": "^3.34.1",
+    "allure-playwright": "^3.17.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "mysql2": "^3.27.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "zod": "^4.6.7"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "env:init": "node scripts/env.mjs init",
+    "env:up": "node scripts/env.mjs up",
+    "env:down": "node scripts/env.mjs down",
+    "env:reset": "node scripts/env.mjs reset",
+    "env:logs": "node scripts/env.mjs logs",
+    "test": "playwright test",
+    "test:smoke": "playwright test --project=api --project=chromium --grep=@smoke",
+    "test:critical": "playwright test --project=api --project=integration --project=chromium --grep=@critical",
+    "test:regression": "playwright test --project=api --project=integration --project=chromium",
+    "test:api": "playwright test --project=api --workers=4",
+    "test:integration": "playwright test --project=integration",
+    "test:e2e": "playwright test --project=chromium",
+    "test:cross-browser": "playwright test --project=firefox --project=webkit",
+    "test:mobile": "playwright test --project=mobile-chrome --project=mobile-safari",
+    "test:accessibility": "playwright test --project=accessibility",
+    "test:visual": "node scripts/visual.mjs",
+    "test:repeat": "playwright test --project=api --project=integration --project=chromium --grep=@critical --repeat-each=3 --retries=0",
+    "test:headed": "playwright test --project=chromium --headed --workers=1",
+    "test:debug": "playwright test --project=chromium --debug",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "report:summary": "node scripts/summary.mjs",
+    "report:allure:generate": "allure generate allure-results --output allure-report",
+    "report:allure": "allure open allure-report",
+    "docs:coverage": "node scripts/coverage-matrix.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc"
+  },
+  "lint-staged": {
+    "*.{ts,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,yml,md}": "prettier --write"
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
+  }
+}

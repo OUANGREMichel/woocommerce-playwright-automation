@@ -1,0 +1,10 @@
+node_modules
+package-lock.json
+infrastructure
+playwright-report
+allure-report
+allure-results
+blob-report
+reports
+test-results
+.auth
