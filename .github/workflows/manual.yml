@@ -1,0 +1,39 @@
+name: Manual run
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Suite and browser
+        type: choice
+        default: chromium
+        options: [api, integration, chromium, firefox, webkit, mobile-chrome, mobile-safari, accessibility]
+      tag:
+        description: Only tests with this tag
+        type: choice
+        default: all
+        options: [all, '@smoke', '@critical', '@negative', '@mocked', '@R01', '@R02', '@R03', '@R04', '@R05']
+      workers:
+        description: Parallel workers
+        type: choice
+        default: '4'
+        options: ['1', '2', '4', '6']
+      repeat:
+        description: Repeat each test
+        type: choice
+        default: '1'
+        options: ['1', '3', '10']
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    uses: ./.github/workflows/run-tests.yml
+    with:
+      workers: ${{ inputs.workers }}
+      matrix: >-
+        [{
+          "name": "${{ inputs.project }} ${{ inputs.tag }}",
+          "args": "--project=${{ inputs.project }} --repeat-each=${{ inputs.repeat }} ${{ inputs.tag != 'all' && format('--grep={0}', inputs.tag) || '' }}",
+          "browsers": "chromium firefox webkit"
+        }]

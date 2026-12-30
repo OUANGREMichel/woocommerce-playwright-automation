@@ -1,0 +1,23 @@
+name: Main
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: main
+  cancel-in-progress: false
+
+jobs:
+  regression:
+    uses: ./.github/workflows/run-tests.yml
+    with:
+      matrix: |
+        [
+          { "name": "API and integration", "args": "--project=api --project=integration", "browsers": "chromium" },
+          { "name": "Chromium 1/2", "args": "--project=chromium --shard=1/2", "browsers": "chromium" },
+          { "name": "Chromium 2/2", "args": "--project=chromium --shard=2/2", "browsers": "chromium" },
+          { "name": "Critical on Firefox and WebKit", "args": "--project=firefox --project=webkit", "browsers": "firefox webkit" }
+        ]

@@ -1,0 +1,34 @@
+name: Start the store
+description: Installs dependencies and browsers, then starts and provisions the system under test.
+inputs:
+  browsers:
+    description: Browsers to install, separated by spaces. Empty for API-only or containerised jobs.
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+    - run: npm ci
+      shell: bash
+    - name: Read the Playwright version
+      id: playwright
+      if: inputs.browsers != ''
+      run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      shell: bash
+    - uses: actions/cache@v6
+      if: inputs.browsers != ''
+      with:
+        path: ~/.cache/ms-playwright
+        key: playwright-${{ steps.playwright.outputs.version }}-${{ inputs.browsers }}
+    - run: npx playwright install --with-deps ${{ inputs.browsers }}
+      if: inputs.browsers != ''
+      shell: bash
+    - name: Start and wait for the store
+      run: npm run env:up
+      shell: bash
+    - name: Mask the generated credentials
+      run: grep -E '_PASSWORD=' .env | cut -d= -f2 | while read -r value; do echo "::add-mask::$value"; done
+      shell: bash

@@ -1,0 +1,44 @@
+name: Pull request
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Static checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - name: Risk coverage matrix is up to date
+        run: npm run env:init && npm run docs:coverage -- --check
+      - name: Conventional commits
+        run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to HEAD
+
+  tests:
+    name: Tests
+    needs: static
+    uses: ./.github/workflows/run-tests.yml
+    with:
+      matrix: |
+        [
+          { "name": "Critical API", "args": "--project=api --grep=@critical" },
+          { "name": "Smoke", "args": "--project=chromium --grep=@smoke", "browsers": "chromium" }
+        ]

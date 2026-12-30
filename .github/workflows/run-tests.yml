@@ -1,0 +1,88 @@
+# Reusable: runs a matrix of test jobs, each against its own store, then merges the reports
+# and applies the quality gate.
+name: Run tests
+on:
+  workflow_call:
+    inputs:
+      matrix:
+        description: 'JSON list of { name, args, browsers?, visual? }'
+        required: true
+        type: string
+      workers:
+        type: string
+        default: '4'
+      artifact:
+        description: Name of the merged report artifact
+        type: string
+        default: test-report
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.matrix) }}
+    env:
+      BLOB_REPORT: '1'
+      WORKERS: ${{ inputs.workers }}
+      TEST_SEED: ${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/start-store
+        with:
+          browsers: ${{ matrix.browsers }}
+      - name: Test
+        run: ${{ matrix.visual && 'npm run test:visual --' || 'npx playwright test' }} ${{ matrix.args }}
+      - name: Store logs
+        if: failure()
+        run: npm run --silent env:logs
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: blob-${{ inputs.artifact }}-${{ strategy.job-index }}
+          path: blob-report
+          retention-days: 3
+      - name: Remove the environment
+        if: always()
+        run: docker compose down --volumes
+
+  report:
+    name: Report and quality gate
+    needs: test
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: blob-${{ inputs.artifact }}-*
+          path: blobs
+          merge-multiple: true
+      - name: Merge the shards
+        run: |
+          npm run env:init
+          npx playwright merge-reports --config=playwright.merge.config.ts blobs
+          npm run report:allure:generate
+      - run: npm run --silent report:summary
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.artifact }}
+          path: |
+            playwright-report
+            allure-report
+            reports
+          retention-days: 14
+      - name: 'Quality gate: every job green, no flaky test'
+        run: test "${{ needs.test.result }}" = success
