@@ -1,0 +1,42 @@
+name: Defect
+description: The shop or the test suite does not behave as expected
+labels: [defect]
+body:
+  - type: dropdown
+    id: origin
+    attributes:
+      label: Origin
+      options: [Product, Test suite, Environment]
+    validations: { required: true }
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options: [Blocker, Major, Minor]
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Version and environment
+      placeholder: WooCommerce 11.4.2, Chromium, local
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Preconditions and steps
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result, and the rule it comes from
+    validations: { required: true }
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Trace, screenshot, TEST_SEED, related test

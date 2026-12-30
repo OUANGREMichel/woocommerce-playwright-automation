@@ -1,0 +1,15 @@
+name: Improvement
+description: New coverage, better tooling or documentation
+labels: [improvement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Need
+      description: Which risk or pain does it address?
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations: { required: true }
