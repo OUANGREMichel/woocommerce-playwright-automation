@@ -9,6 +9,7 @@ const runs = [];
 const collect = (suite) => {
   for (const spec of suite.specs ?? []) {
     for (const test of spec.tests) {
+      if (test.projectName === 'setup') continue;
       runs.push({
         id: `${spec.file} › ${spec.title}`,
         title: spec.title,
