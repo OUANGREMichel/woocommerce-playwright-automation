@@ -191,7 +191,13 @@ $image = static function ( string $name, array $rgb ): int {
 	return $id;
 };
 
-$simple = static function ( array $data, int $category_id, array $rgb ) use ( $image ) {
+/** One minute apart: products created within the same second would have no defined order. */
+$created_at = static function (): int {
+	static $count = 0;
+	return time() - DAY_IN_SECONDS + MINUTE_IN_SECONDS * $count++;
+};
+
+$simple = static function ( array $data, int $category_id, array $rgb ) use ( $image, $created_at ) {
 	$product = new WC_Product_Simple();
 	$product->set_name( $data['name'] );
 	$product->set_sku( $data['sku'] );
@@ -206,6 +212,7 @@ $simple = static function ( array $data, int $category_id, array $rgb ) use ( $i
 	$product->set_stock_quantity( $data['stock'] ?? 100000 );
 	$product->set_reviews_allowed( false );
 	$product->set_image_id( $image( $data['name'], $rgb ) );
+	$product->set_date_created( $created_at() );
 	$product->save();
 };
 
@@ -253,7 +260,7 @@ $attribute_ids = array(
 );
 
 $apparel  = $category( 'Apparel' );
-$variable = static function ( string $name, string $sku, array $colors, array $sizes, array $price_by_size, array $sold_out, array $rgb ) use ( $apparel, $attribute_ids, $image ) {
+$variable = static function ( string $name, string $sku, array $colors, array $sizes, array $price_by_size, array $sold_out, array $rgb ) use ( $apparel, $attribute_ids, $image, $created_at ) {
 	$attributes = array();
 	foreach ( array( 'pa_color' => $colors, 'pa_size' => $sizes ) as $taxonomy => $terms ) {
 		$attribute = new WC_Product_Attribute();
@@ -272,6 +279,7 @@ $variable = static function ( string $name, string $sku, array $colors, array $s
 	$product->set_attributes( $attributes );
 	$product->set_reviews_allowed( false );
 	$product->set_image_id( $image( $name, $rgb ) );
+	$product->set_date_created( $created_at() );
 	$parent_id = $product->save();
 
 	foreach ( $colors as $color ) {
