@@ -119,7 +119,7 @@ merged, and a flaky test fails the gate. See [ci-cd.md](docs/ci-cd.md).
 
 ## Known limitations
 
-- The `Main` workflow [runs on GitHub](https://github.com/OUANGREMichel/woocommerce-playwright-automation/actions/runs/52671103656). The pull request, nightly and manual workflows have not been observed yet.
+- The `Main`, [nightly](https://github.com/OUANGREMichel/woocommerce-playwright-automation/actions/runs/52679481417) and manual workflows have been observed on GitHub. The pull request workflow has not run yet.
 - Payments are simulated by a local gateway. No real provider, 3-D Secure or webhook is involved.
 - Mobile projects are emulations, not physical devices.
 - Automated accessibility checks find part of the problems and are not a WCAG conformance statement.

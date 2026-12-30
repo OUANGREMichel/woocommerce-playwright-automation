@@ -29,6 +29,11 @@ environment would only need other values in `.env`.
 
 ## Status
 
-The [first run of `main.yml`](https://github.com/OUANGREMichel/woocommerce-playwright-automation/actions/runs/52671103656) passed on 2026-12-30: four test jobs of 2 to 3 minutes
-each, then the merged report and the quality gate. The other three workflows share the same jobs but have not been observed on
-GitHub yet.
+Observed on GitHub on 2026-12-30, all at commit `c7630d3` and without any retry used:
+
+- [`main.yml`](https://github.com/OUANGREMichel/woocommerce-playwright-automation/actions/runs/52679482009): 181 of 181 executions passed.
+- [`nightly.yml`](https://github.com/OUANGREMichel/woocommerce-playwright-automation/actions/runs/52679481417): 206 of 206 for the full regression, 141 of 141 for the critical tests repeated 3 times.
+- [`manual.yml`](https://github.com/OUANGREMichel/woocommerce-playwright-automation/actions/runs/52679485214): critical integration tests repeated 10 times, 150 of 150.
+
+Earlier runs failed: the causes are in the [execution report](test-execution-report.md#failures-met-on-the-way).
+`pull-request.yml` shares the same jobs but has not run yet.
