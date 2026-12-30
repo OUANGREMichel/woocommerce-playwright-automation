@@ -14,6 +14,7 @@ const collect = (suite) => {
         title: spec.title,
         tags: spec.tags,
         project: test.projectName,
+        knownDefect: test.expectedStatus === 'failed',
         status: test.status, // expected | unexpected | flaky | skipped
         duration: test.results.reduce((total, result) => total + result.duration, 0),
       });
@@ -41,6 +42,7 @@ const passRate = executed ? ((count(runs, 'expected') / executed) * 100).toFixed
 const columns = ['Executions', 'Passed', 'Failed', 'Flaky', 'Skipped'];
 const projects = [...new Set(runs.map((run) => run.project))];
 const slowest = runs.toSorted((a, b) => b.duration - a.duration).slice(0, 5);
+const knownDefects = new Set(runs.filter((run) => run.knownDefect).map((run) => run.id));
 const broken = runs.filter((run) => ['unexpected', 'flaky'].includes(run.status));
 
 const markdown = [
@@ -48,6 +50,12 @@ const markdown = [
     `${new Set(runs.map((run) => run.id)).size} distinct tests, wall time ${seconds(report.stats.duration)}, ` +
     `started ${report.stats.startTime}.`,
   table(columns, [counts(runs)]),
+  ...(knownDefects.size
+    ? [
+        `"Passed" includes ${knownDefects.size} tests that fail as expected because of a known defect ` +
+          '(see docs/defects.md).',
+      ]
+    : []),
   '### By project',
   table(
     ['Project', ...columns],
@@ -62,7 +70,10 @@ const markdown = [
       .map(([id, title, list]) => [`${id} ${title}`, ...counts(list)]),
   ),
   ...(broken.length
-    ? ['### Failed or flaky', broken.map((run) => `- \`${run.project}\` ${run.id} (${run.status})`).join('\n')]
+    ? [
+        '### Failed or flaky',
+        broken.map((run) => `- \`${run.project}\` ${run.id} (${run.status})`).join('\n'),
+      ]
     : []),
   '### Slowest tests',
   table(

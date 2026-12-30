@@ -25,7 +25,9 @@ docker([
   '/work',
   '--env',
   'VISUAL=1',
-  ...(process.env.CI ? ['--env', 'CI=1', '--env', 'BLOB_REPORT'] : []),
+  ...(process.env.CI
+    ? ['--env', 'CI=1', '--env', 'BLOB_REPORT', '--env', 'PLAYWRIGHT_BLOB_OUTPUT_NAME']
+    : []),
   `mcr.microsoft.com/playwright:v${version}-noble`,
   'npx',
   'playwright',

@@ -30,6 +30,8 @@ jobs:
         include: ${{ fromJSON(inputs.matrix) }}
     env:
       BLOB_REPORT: '1'
+      # Unique, or the jobs would overwrite each other when their blobs are downloaded together.
+      PLAYWRIGHT_BLOB_OUTPUT_NAME: report-${{ strategy.job-index }}.zip
       WORKERS: ${{ inputs.workers }}
       TEST_SEED: ${{ github.run_id }}
     steps:

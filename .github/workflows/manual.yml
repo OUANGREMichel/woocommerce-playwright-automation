@@ -6,12 +6,25 @@ on:
         description: Suite and browser
         type: choice
         default: chromium
-        options: [api, integration, chromium, firefox, webkit, mobile-chrome, mobile-safari, accessibility]
+        options:
+          [api, integration, chromium, firefox, webkit, mobile-chrome, mobile-safari, accessibility]
       tag:
         description: Only tests with this tag
         type: choice
         default: all
-        options: [all, '@smoke', '@critical', '@negative', '@mocked', '@R01', '@R02', '@R03', '@R04', '@R05']
+        options:
+          [
+            all,
+            '@smoke',
+            '@critical',
+            '@negative',
+            '@mocked',
+            '@R01',
+            '@R02',
+            '@R03',
+            '@R04',
+            '@R05',
+          ]
       workers:
         description: Parallel workers
         type: choice
