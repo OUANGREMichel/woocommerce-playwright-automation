@@ -71,6 +71,8 @@ foreach ( $options as $name => $value ) {
 // WooCommerce finishes a new installation, order tables included, on the first back-office visit.
 // Done here, or the state of the store would depend on which test runs first.
 WC_Install::newly_installed();
+// Otherwise the first sign-in within 30 seconds lands on the WooCommerce welcome screen.
+delete_transient( '_wc_activation_redirect' );
 global $wpdb;
 if ( ! $wpdb->get_var( "SHOW TABLES LIKE '{$wpdb->prefix}wc_orders'" ) ) {
 	WP_CLI::error( 'The order tables were not created.' );
