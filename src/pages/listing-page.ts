@@ -51,8 +51,4 @@ export class ListingPage {
   async chooseInSidebar(name: string): Promise<void> {
     await this.sidebar.getByRole('link', { name, exact: true }).click();
   }
-
-  sidebarLink(name: string): Locator {
-    return this.sidebar.getByRole('link', { name, exact: true });
-  }
 }

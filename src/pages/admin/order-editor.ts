@@ -35,6 +35,6 @@ export class OrderEditor {
     await expect(this.items.locator('#refund_amount')).toHaveValue(toDecimal(amount));
 
     this.page.once('dialog', (dialog) => void dialog.accept());
-    await this.items.getByRole('button', { name: /^Refund .* via Credit card/ }).click();
+    await this.items.getByRole('button', { name: /^Refund .* via Sandbox card/ }).click();
   }
 }

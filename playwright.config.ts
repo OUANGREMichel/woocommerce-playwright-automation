@@ -52,9 +52,10 @@ export default defineConfig({
     timezoneId: 'UTC',
     actionTimeout: 10_000,
     navigationTimeout: 20_000,
-    trace: 'retain-on-failure',
+    // DOM snapshots, network and console, without the film strip, the slowest part to record.
+    trace: { mode: 'retain-on-failure', screenshots: false },
     screenshot: 'only-on-failure',
-    // Encoding video is the most expensive artefact: the trace already replays the first failure.
+    // Same reason: recorded only when a CI retry investigates a failure.
     video: 'on-first-retry',
   },
   projects: [

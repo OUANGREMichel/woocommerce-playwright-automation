@@ -24,7 +24,6 @@ export const catalogProductSchema = z.object({
     }),
   ),
 });
-export type CatalogProduct = z.infer<typeof catalogProductSchema>;
 
 export const cartSchema = z.object({
   items_count: z.number().int(),
