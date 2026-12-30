@@ -21,13 +21,14 @@ RUN set -eux; \
     chmod +x /usr/local/bin/wp; \
     unzip -q /tmp/woo.zip -d /usr/src/wordpress/wp-content/plugins; \
     unzip -q /tmp/theme.zip -d /usr/src/wordpress/wp-content/themes; \
-    rm /tmp/woo.zip /tmp/theme.zip
+    rm /tmp/woo.zip /tmp/theme.zip; \
+    chown -R www-data:www-data /usr/src/wordpress/wp-content
 
 COPY php.ini /usr/local/etc/php/conf.d/zz-store.ini
-COPY sandbox-gateway /usr/src/wordpress/wp-content/plugins/sandbox-gateway
-COPY mu-plugins /usr/src/wordpress/wp-content/mu-plugins
+COPY --chown=www-data:www-data sandbox-gateway /usr/src/wordpress/wp-content/plugins/sandbox-gateway
+COPY --chown=www-data:www-data mu-plugins /usr/src/wordpress/wp-content/mu-plugins
 COPY provision /opt/provision
-RUN chown -R www-data:www-data /usr/src/wordpress/wp-content && chmod +x /opt/provision/entrypoint.sh
+RUN chmod +x /opt/provision/entrypoint.sh
 
 ENTRYPOINT ["/opt/provision/entrypoint.sh"]
 CMD ["apache2-foreground"]
